@@ -96,6 +96,17 @@ section { padding-top: 72px; }
 .ph .scr { position: absolute; left: 5.333%; top: 2.5%; width: 89.334%; height: 95%; border-radius: 15.8% / 7.3%; overflow: hidden; background: var(--tile); display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px; }
 .ph .scr.has { padding: 0; display: block; background: #000; }
 .ph .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* The phone that plays the welcome video. Until it's on, its screenshot shows.
+   Its shadow is drawn behind it, as a filter round a playing video is redrawn
+   with every frame. */
+.window .film { filter: none !important; }
+.film::before { content: ""; position: absolute; inset: 1% 2%; border-radius: 17% / 8%; box-shadow: 0 20px 40px rgba(0,0,0,.16); }
+:root.is-dark .film::before { box-shadow: 0 20px 48px rgba(0,0,0,.5); }
+.film video, .film .first { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.film.on video, .film.on .first { display: block; }
+.film.on picture { display: none; }
+.film video { opacity: 0; }
+.film.playing video { opacity: 1; }
 .ph .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; list-style: none; padding: 0; }
@@ -213,7 +224,37 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
   <span class="tag">Coming soon to iPhone</span>
   <h1>Rate<svg class="hstar" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg> your drinks.<br>Share them with friends.</h1>
   <p class="lead">Take a photo of your drink, give it a rating, and see what your friends are having.</p>
-  <div class="window"><div class="ph side"><div class="scr has"><picture><source data-dark srcset="img/screen-rating-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/screen-rating.jpg" alt="The rating form, with a rating being chosen" loading="lazy"></picture></div><img class="frame" src="img/phone-frame.png" alt=""></div><div class="ph"><div class="scr has"><picture><source data-dark srcset="img/screen-home-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/screen-home.jpg" alt="The Cheers Home page, showing friends’ drinks" loading="lazy"></picture></div><img class="frame" src="img/phone-frame.png" alt=""></div><div class="ph side"><div class="scr has"><picture><source data-dark srcset="img/screen-profile-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/screen-profile.jpg" alt="A Cheers profile, with its top rated drinks" loading="lazy"></picture></div><img class="frame" src="img/phone-frame.png" alt=""></div></div>
+  <div class="window"><div class="ph side"><div class="scr has"><picture><source data-dark srcset="img/screen-rating-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/screen-rating.jpg" alt="The rating form, with a rating being chosen" loading="lazy"></picture></div><img class="frame" src="img/phone-frame.png" alt=""></div><div class="ph film"><div class="scr has"><picture><source data-dark srcset="img/screen-home-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/screen-home.jpg" alt="The Cheers Home page, showing friends’ drinks" loading="lazy"></picture><img class="first" src="img/screen-home-dark.jpg" alt=""><video muted loop playsinline preload="none" src="img/welcome.mp4" role="img" aria-label="A drink being photographed, rated and shared on Cheers, then a friend’s drink being given a Cheers and a comment"></video></div><img class="frame" src="img/phone-frame.png" alt=""></div><div class="ph side"><div class="scr has"><picture><source data-dark srcset="img/screen-profile-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/screen-profile.jpg" alt="A Cheers profile, with its top rated drinks" loading="lazy"></picture></div><img class="frame" src="img/phone-frame.png" alt=""></div></div>
+  <script>(function(){
+  var film = document.querySelector(".film"), video = film.querySelector("video");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var seen = true, blocked = false;
+  function screenshot() {
+    video.pause();
+    film.classList.remove("on");
+  }
+  function update() {
+    if (still.matches || blocked) return screenshot();
+    if (!seen) return video.pause();
+    film.classList.add("on");
+    var playing = video.play();
+    if (playing) playing.catch(function (error) {
+      // Not allowed to start by itself (Low Power Mode, for one): back to the
+      // screenshot. Being paused before it had started (AbortError) isn't a
+      // problem.
+      if (error.name !== "NotAllowedError") return;
+      blocked = true;
+      screenshot();
+    });
+  }
+  video.addEventListener("playing", function () { film.classList.add("playing"); });
+  video.addEventListener("error", function () { blocked = true; screenshot(); });
+  if (still.addEventListener) still.addEventListener("change", update);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { seen = entries[entries.length - 1].isIntersecting; update(); }).observe(film);
+  }
+  update();
+})();</script>
 </div>
 
 <section id="how">
