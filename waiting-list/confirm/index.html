@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Confirm your place · Cheers</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Rate your drinks. Share them with friends. Take a photo of your drink, give it a rating, and see what your friends are having.">
+<meta property="og:title" content="Confirm your place · Cheers">
+<meta property="og:description" content="Rate your drinks. Share them with friends.">
+<meta property="og:image" content="https://cheers-drinks.co.uk/share.png">
+<meta property="og:url" content="https://cheers-drinks.co.uk/waiting-list/confirm/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --copper: #C26000; --page: #F5F5F5; --card: #FFFFFF; --text: #111111; --muted: #6B6B6B; --line: #E4E4E4; --tile: #F0F0F0; --on: #FFFFFF; --error: #FF3B30;
+  --ring: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.05);
+  --lift: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px -22px rgba(0,0,0,.22); }
+/* Dark, as in the app: shadows don't show, so each becomes a faint light edge.
+   It follows the device unless the sun/moon button has chosen one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --copper: #E8862E; --page: #121212; --card: #1E1E1E; --text: #F2F2F2; --muted: #A0A0A0; --line: #353535; --tile: #2A2A2A; --on: #111111; --error: #FF453A; --ring: 0 0 0 1px rgba(255,255,255,.08); --lift: 0 0 0 1px rgba(255,255,255,.04); }
+  :root:not([data-theme="light"]) .window .ph { filter: drop-shadow(0 20px 24px rgba(0,0,0,.5)); }
+}
+:root[data-theme="dark"] { color-scheme: dark; --copper: #E8862E; --page: #121212; --card: #1E1E1E; --text: #F2F2F2; --muted: #A0A0A0; --line: #353535; --tile: #2A2A2A; --on: #111111; --error: #FF453A; --ring: 0 0 0 1px rgba(255,255,255,.08); --lift: 0 0 0 1px rgba(255,255,255,.04); }
+:root[data-theme="dark"] .window .ph { filter: drop-shadow(0 20px 24px rgba(0,0,0,.5)); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--page); color: var(--text); font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.wm { font-size: 22px; line-height: 1; text-decoration: none; display: inline-flex; flex: none; }
+/* One drawing, the same as the app's: the letters take the text colour, the rating star copper. */
+.wm svg { display: block; width: 3.540em; height: 1.233em; fill: currentColor; flex: none; }
+.wm .s { fill: var(--copper); }
+/* Copper only where it means what it means in the app: rating. The
+   headline's star sits up by "Rate", like the wordmark's after "Cheers". */
+.hstar { display: inline-block; width: .32em; height: .32em; fill: var(--copper); margin: 0 .02em 0 .06em; vertical-align: .62em; }
+.istar { display: inline-block; width: .8em; height: .8em; fill: var(--copper); margin-left: .25em; vertical-align: -.05em; }
+
+/* The top bar: a small capsule that stays in view. */
+.cap { position: sticky; top: 12px; z-index: 5; width: fit-content; margin: 16px auto 0; height: 52px; padding: 0 24px 0 20px; border-radius: 999px; background: var(--card); box-shadow: var(--ring), var(--lift); display: flex; align-items: center; gap: 28px; }
+.cap a:not(.wm):not(.get) { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; }
+.cap a:not(.wm):not(.get):hover { color: var(--text); }
+.cap.has-get { padding-right: 8px; }
+.get { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.get.big { height: 52px; padding: 0 28px; font-size: 16px; }
+/* The light/dark switch at the end of the top bar: a sun on the knob in
+   light, sliding across to a moon in dark. */
+.theme { all: unset; box-sizing: border-box; position: relative; width: 56px; height: 32px; flex: none; margin-right: -8px; border-radius: 999px; background: var(--tile); cursor: pointer; transition: background-color .45s ease; }
+/* The knob glides across while its colour and icon cross-fade, all on the
+   same easing, so nothing jumps. */
+.theme .knob { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.04); color: var(--text); transition: transform .45s cubic-bezier(.65, 0, .35, 1), width .2s ease, background-color .45s ease, color .45s ease; }
+.is-dark .theme .knob { transform: translateX(24px); background: var(--text); color: var(--on); }
+.theme:active .knob { width: 28px; }
+.is-dark .theme:active .knob { transform: translateX(20px); }
+.theme:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.theme svg { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .3s ease, transform .45s cubic-bezier(.65, 0, .35, 1); }
+.theme .moon { opacity: 0; transform: rotate(-90deg) scale(.5); }
+.is-dark .theme .sun { opacity: 0; transform: rotate(90deg) scale(.5); }
+.is-dark .theme .moon { opacity: 1; transform: none; }
+.cap.has-get .theme { margin-right: 0; }
+/* Switching cross-fades the whole page in one go (a View Transition: the
+   browser fades a picture of the old page into the new one), which stays
+   smooth where fading every colour separately stuttered. The switch is left
+   out of the fade, live, so its knob still slides. Browsers without View
+   Transitions change straight away. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; animation-timing-function: ease; }
+.theme { view-transition-name: theme-switch; }
+::view-transition-group(theme-switch), ::view-transition-new(theme-switch) { animation: none; }
+::view-transition-old(theme-switch) { display: none; }
+@media (prefers-reduced-motion: reduce) { .theme .knob, .theme svg, .theme { transition: none !important; } }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 8px; }
+
+.tag { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--tile); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+h1 { font-size: clamp(32px, 6.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(24px, 3.6vw, 36px); letter-spacing: -.025em; line-height: 1.1; text-wrap: balance; }
+.lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 30em; text-wrap: pretty; }
+
+.hero { text-align: center; padding-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.window { align-self: stretch; margin-top: 32px; background: var(--card); border-radius: 28px; box-shadow: var(--lift); display: flex; justify-content: center; align-items: flex-end; gap: 32px; padding: 48px 24px; }
+section { padding-top: 72px; }
+
+/* A real screenshot inside the iPhone frame. The screen opening matches an
+   iPhone Pro screenshot (1206 by 2622), so one fits without cropping. */
+.ph { width: 232px; max-width: 100%; aspect-ratio: 1350 / 2760; flex: none; position: relative; }
+.window .ph { filter: drop-shadow(0 20px 20px rgba(0,0,0,.16)); }
+.window .side { width: 196px; }
+.ph .scr { position: absolute; left: 5.333%; top: 2.5%; width: 89.334%; height: 95%; border-radius: 15.8% / 7.3%; overflow: hidden; background: var(--tile); display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px; }
+.ph .scr.has { padding: 0; display: block; background: #000; }
+.ph .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* The phone that plays the welcome video. Until it's on, its screenshot shows.
+   Its shadow is drawn behind it, as a filter round a playing video is redrawn
+   with every frame. */
+.window .film { filter: none !important; }
+.film::before { content: ""; position: absolute; inset: 1% 2%; border-radius: 17% / 8%; box-shadow: 0 20px 40px rgba(0,0,0,.16); }
+:root.is-dark .film::before { box-shadow: 0 20px 48px rgba(0,0,0,.5); }
+.film video, .film .first { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.film.on video, .film.on .first { display: block; }
+.film.on picture { display: none; }
+.film video { opacity: 0; }
+.film.playing video { opacity: 1; }
+.ph .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; list-style: none; padding: 0; }
+.step { background: var(--card); border-radius: 24px; box-shadow: var(--lift); padding: 12px 12px 24px; }
+.tile { background: var(--tile); border-radius: 16px; padding: 28px 16px; display: grid; place-items: center; margin-bottom: 16px; }
+.tile .ph { width: 188px; }
+.tile .scr { background: var(--card); }
+.tile .scr.has { background: #000; }
+.step i { font-style: normal; font-weight: 600; font-size: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--tile); display: grid; place-items: center; margin: 0 8px; }
+.step h3 { font-size: 18px; letter-spacing: -.01em; margin: 12px 8px 4px; }
+.step p { font-size: 15px; color: var(--muted); margin: 0 8px; }
+
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.bcard { background: var(--card); border-radius: 24px; box-shadow: var(--lift); padding: 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.bcard h3 { font-size: 21px; letter-spacing: -.02em; line-height: 1.2; }
+.bcard p { font-size: 15px; color: var(--muted); max-width: 26em; }
+.bcard .ph { margin-top: 16px; width: 196px; }
+/* Phones line up along the bottom of a row, however long the text above. */
+.bcard:not(.span) p { margin-bottom: 8px; }
+.bcard:not(.span) .ph { margin-top: auto; }
+.bcard.span { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; text-align: left; gap: 32px; padding: 40px 64px; }
+.bcard.span > div:first-child { display: flex; flex-direction: column; gap: 8px; }
+.bcard.span h3 { font-size: 30px; }
+.bcard.span p { font-size: 17px; }
+.bcard.span .ph { margin: 0; width: 232px; }
+.bcard.span.flip { flex-direction: row-reverse; }
+.bento.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.ctrl { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; background: var(--card); border-radius: 24px; box-shadow: var(--lift); padding: 40px; }
+.more { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; text-underline-offset: 3px; }
+.ticks { list-style: none; padding: 0; }
+.ticks li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ticks li:first-child { padding-top: 0; } .ticks li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ticks svg { width: 20px; height: 20px; flex: none; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+
+.mid { text-align: center; }
+.faq { max-width: 640px; margin: 24px auto 0; }
+.q { border-bottom: 1px solid var(--line); }
+.q h3 { font-size: 16px; }
+.q button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; font-weight: 600; }
+.q button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 8px; }
+/* The plus turns into a minus: its upright bar swings flat. */
+.q .ic { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--tile); position: relative; }
+.q .ic::before, .q .ic::after { content: ""; position: absolute; left: 9px; top: 13px; width: 10px; height: 2px; border-radius: 1px; background: var(--text); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.q .ic::after { transform: rotate(90deg); }
+.q.open .ic::after { transform: rotate(0deg); }
+/* The answer slides open: its row grows from nothing to its own height. */
+.q .a { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s cubic-bezier(.2, .8, .2, 1); }
+.q .a > div { overflow: hidden; transition: opacity .25s ease, visibility .35s; }
+.js .q:not(.open) .a { grid-template-rows: 0fr; }
+.js .q:not(.open) .a > div { opacity: 0; visibility: hidden; }
+.q p { color: var(--muted); padding: 0 44px 16px 0; }
+@media (prefers-reduced-motion: reduce) { .q .a, .q .a > div, .q .ic::before, .q .ic::after { transition: none; } }
+
+.close { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+footer { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 72px 24px 40px; font-size: 14px; color: var(--muted); text-align: center; }
+footer .wm { color: var(--text); font-size: 26px; }
+footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+
+/* The invite and post link page. */
+.inv { max-width: 440px; margin: 40px auto 0; background: var(--card); border-radius: 28px; box-shadow: var(--lift); padding: 40px 24px 24px; text-align: center; }
+.at { width: 72px; height: 72px; border-radius: 50%; background: var(--tile); display: grid; place-items: center; font-weight: 700; font-size: 28px; margin: 0 auto 16px; }
+.inv h1 { font-size: 30px; }
+.inv .lead { margin: 8px auto 20px; font-size: 16px; }
+.inv ol { list-style: none; padding: 0; text-align: left; margin-top: 24px; border-top: 1px solid var(--line); }
+.inv li { display: flex; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.inv li:last-child { border-bottom: 0; }
+.inv li i { font-style: normal; font-weight: 600; font-size: 12px; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--tile); display: grid; place-items: center; }
+.inv .get { width: 100%; justify-content: center; }
+[hidden] { display: none !important; }
+
+/* The privacy policy and terms. */
+.legal { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 40px; }
+.toc { position: sticky; top: 88px; font-size: 14px; }
+.toc b { display: block; margin-bottom: 8px; }
+.toc a { display: block; padding: 4px 0; color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--text); }
+.doc { background: var(--card); border-radius: 28px; box-shadow: var(--lift); padding: 40px; line-height: 1.6; }
+.doc > * { max-width: 68ch; }
+.doc h1 { font-size: 32px; letter-spacing: -.02em; margin-bottom: 16px; }
+.doc h2 { font-size: 21px; letter-spacing: -.01em; margin: 32px 0 8px; }
+.doc h3 { font-size: 16px; margin: 24px 0 8px; }
+.doc p, .doc ul { margin-bottom: 16px; }
+.doc ul { padding-left: 20px; }
+.doc li { margin-bottom: 4px; }
+.doc .wide { max-width: none; overflow-x: auto; }
+.doc table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 15px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px; }
+  .cap { gap: 16px; padding: 0 20px 0 16px; }
+  .cap a:not(.wm):not(.get) { font-size: 13px; }
+  .cap.has-get a:not(.wm):not(.get) { display: none; }
+  .hero { padding-top: 40px; }
+  section { padding-top: 56px; }
+  .window { border-radius: 24px; padding: 32px 16px; }
+  .window .side { display: none; }
+  .steps, .bento { grid-template-columns: 1fr; }
+  .bcard, .bcard.span, .bcard.span.flip { flex-direction: column; text-align: center; padding: 28px; }
+  .bcard.span h3 { font-size: 23px; } .bcard.span p { font-size: 15px; }
+  .bcard.span .ph { margin-top: 16px; width: 196px; }
+  .ctrl { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
+  .legal { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  .toc { position: static; background: var(--card); border-radius: 20px; box-shadow: var(--lift); padding: 20px; }
+  .doc { padding: 28px 20px; border-radius: 24px; }
+}
+
+/* The waiting list. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* A box only bots fill in. */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.slot { width: 100%; max-width: 480px; margin-top: 8px; }
+.join { text-align: left; }
+.join .row { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); box-shadow: var(--ring), var(--lift); }
+.join .row:focus-within { box-shadow: 0 0 0 2px var(--text); }
+.join.bad .row { box-shadow: 0 0 0 2px var(--error); }
+.join .box { all: unset; box-sizing: border-box; flex: 1; min-width: 0; height: 52px; padding: 0 20px; font-size: 16px; color: var(--text); cursor: text; }
+.join .box::placeholder { color: var(--muted); opacity: 1; }
+.join button { all: unset; box-sizing: border-box; height: 52px; padding: 0 24px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; white-space: nowrap; cursor: pointer; }
+.join button:focus-visible, .act:focus-visible, .plain:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 999px; }
+.join button[aria-disabled="true"], .act[aria-disabled="true"] { opacity: .6; cursor: default; }
+.join .err { color: var(--error); font-size: 14px; font-weight: 600; padding: 8px 20px 0; }
+.fine { font-size: 13px; line-height: 20px; color: var(--muted); padding: 12px 20px 0; text-wrap: pretty; }
+.hero .fine, .close .fine { text-align: center; }
+.sent { background: var(--card); border-radius: 24px; box-shadow: var(--ring), var(--lift); padding: 24px; display: flex; gap: 16px; text-align: left; }
+.sent:focus, .one h1:focus { outline: none; }
+.disc { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--tile); display: grid; place-items: center; }
+.disc svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Bottle green only for a place that's been confirmed, as in the app. */
+.disc.ok { background: #3C513C; }
+.disc.ok svg { stroke: #FFFFFF; stroke-width: 2.4; }
+.sent strong { display: block; font-size: 18px; line-height: 24px; letter-spacing: -.01em; }
+.sent p { font-size: 15px; line-height: 22px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.sent p b { color: var(--text); font-weight: 600; }
+.plain { all: unset; cursor: pointer; display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-top: 48px; }
+.duo .words { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.duo h1 { font-size: clamp(40px, 5vw, 60px); }
+.duo .window { margin: 0; padding: 40px 24px; }
+.duo .ph { width: 264px; }
+.one { max-width: 440px; margin: 56px auto 0; background: var(--card); border-radius: 28px; box-shadow: var(--lift); padding: 40px 24px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.one .disc { width: 72px; height: 72px; margin-bottom: 8px; }
+.one .disc svg { width: 32px; height: 32px; }
+.one h1 { font-size: 30px; }
+.one > p { color: var(--muted); }
+.one .err { color: var(--error); font-size: 14px; font-weight: 600; }
+.act { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 52px; line-height: 52px; margin-top: 16px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; }
+@media (max-width: 720px) {
+  .join .row { flex-direction: column; gap: 8px; padding: 0; background: none; box-shadow: none !important; border-radius: 0; }
+  .join .box { width: 100%; flex: none; border-radius: 999px; background: var(--card); box-shadow: var(--ring); }
+  .join .box:focus { box-shadow: 0 0 0 2px var(--text); }
+  .join.bad .box { box-shadow: 0 0 0 2px var(--error); }
+  .join button { width: 100%; }
+  .fine, .join .err { padding-left: 4px; padding-right: 4px; }
+  .duo { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+}
+</style>
+<script>(function(){try{localStorage.removeItem("theme");var t=sessionStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+</head>
+<body>
+<nav class="cap" aria-label="Cheers"><a class="wm" href="../../" aria-label="Cheers"><svg viewBox="0 -978 3540 1233" aria-hidden="true"><path d="M889.8 -309.3Q917.9 -357.6 950.5 -389.5Q996.5 -434.5 1043.2 -453.8Q1090 -473 1128 -473Q1172 -473 1191.8 -454.2Q1211.5 -435.5 1211 -401.2Q1210.5 -367 1194 -320.5L1133 -146Q1119.5 -108.5 1123.2 -93.5Q1127 -78.5 1139 -78.5Q1146.5 -78.5 1154.8 -83Q1163 -87.5 1174.5 -98.5Q1184 -106.5 1190.2 -108.5Q1196.5 -110.5 1202 -107.5Q1209 -104 1209.2 -94.5Q1209.5 -85 1202 -70.5Q1182 -33.5 1143.2 -10.8Q1104.5 12 1054.5 12Q1017.5 12 999 -3.8Q980.5 -19.5 979.8 -49Q979 -78.5 993 -119L1055 -297Q1070.5 -341.5 1066.2 -360.2Q1062 -379 1037 -379Q1019 -379 996.5 -367Q974 -355 950.5 -331.8Q927 -308.5 905.5 -273.8Q884 -239 867.5 -193.5Q859 -170 853 -150.8Q847 -131.5 844.2 -117.2Q841.5 -103 841.5 -93Q841.5 -79 845.5 -68.2Q849.5 -57.5 849.5 -43Q849.5 -18 819.8 -3Q790 12 738 12Q713.5 12 702 0.8Q690.5 -10.5 690.2 -31.5Q690 -52.5 698.5 -82L834.5 -561Q845.5 -599 842.2 -613.8Q839 -628.5 826.5 -628.5Q819.5 -628.5 811.2 -624.2Q803 -620 791 -608.5Q781.5 -600.5 775.5 -598.8Q769.5 -597 763.5 -599.5Q756.5 -603 756.5 -612.5Q756.5 -622 764 -636Q777.5 -661 799.2 -679.8Q821 -698.5 849 -708.8Q877 -719 909.5 -719Q963.5 -719 976.2 -684.5Q989 -650 970.5 -588ZM601 -215Q610 -211.5 612.2 -199.8Q614.5 -188 602.5 -167Q575.5 -110 532 -70Q488.5 -30 432 -8.8Q375.5 12.5 309.5 12.5Q224 12.5 162.5 -27Q101 -66.5 74.2 -142.8Q47.5 -219 66 -329.5Q80 -410.5 116.5 -480.2Q153 -550 207 -602.2Q261 -654.5 327.2 -684Q393.5 -713.5 466.5 -713.5Q498 -713.5 519.8 -707Q541.5 -700.5 556.2 -692Q571 -683.5 581 -677.2Q591 -671 598 -671Q605.5 -671 613.2 -677.2Q621 -683.5 628.8 -691.5Q636.5 -699.5 644.8 -706Q653 -712.5 661.5 -712.5Q673 -712.5 680.2 -705.5Q687.5 -698.5 688 -686L690 -508Q690 -495 682 -488.5Q674 -482 662.5 -482Q640.5 -482 632 -506L621 -542.5Q603 -605.5 570 -632.5Q537 -659.5 485.5 -659.5Q440 -659.5 399.2 -636.2Q358.5 -613 325.2 -570.5Q292 -528 268.2 -470.8Q244.5 -413.5 232.5 -346Q215 -245.5 228.2 -183.5Q241.5 -121.5 277.5 -92.8Q313.5 -64 363.5 -64Q400 -64 434 -77.5Q468 -91 498.8 -119.8Q529.5 -148.5 556 -194Q569.5 -208.5 580 -214Q590.5 -219.5 601 -215ZM1420.4 -188.6Q1420.7 -135.8 1442 -106.2Q1468.5 -69.5 1520 -69.5Q1549.5 -69.5 1575.8 -80Q1602 -90.5 1624 -110.8Q1646 -131 1660 -159Q1670 -172 1677.2 -176.8Q1684.5 -181.5 1693 -181Q1703 -181 1708.8 -172.2Q1714.5 -163.5 1710 -144.5Q1701 -104.5 1670.2 -68.5Q1639.5 -32.5 1587.5 -10.2Q1535.5 12 1462.5 12Q1397 12 1355 -11.2Q1313 -34.5 1295 -77.5Q1277 -120.5 1281.5 -180Q1286 -240.5 1310.5 -293.5Q1335 -346.5 1375.2 -387Q1415.5 -427.5 1467 -450.5Q1518.5 -473.5 1576.5 -473.5Q1621 -473.5 1650.5 -457.2Q1680 -441 1695.5 -413.2Q1711 -385.5 1714 -351.5Q1715 -342.5 1718.8 -336Q1722.5 -329.5 1729 -328.5Q1736.5 -328 1740.2 -324.2Q1744 -320.5 1744 -313.5Q1744 -304.5 1736.5 -296.5Q1729 -288.5 1707.5 -281.5Q1686.5 -275 1652.5 -264Q1618.5 -253 1579 -240.2Q1539.5 -227.5 1500 -214.5Q1460.5 -201.5 1427.8 -191Q1424 -189.8 1420.4 -188.6ZM1930.4 -188.6Q1930.7 -135.8 1952 -106.2Q1978.5 -69.5 2030 -69.5Q2059.5 -69.5 2085.8 -80Q2112 -90.5 2134 -110.8Q2156 -131 2170 -159Q2180 -172 2187.2 -176.8Q2194.5 -181.5 2203 -181Q2213 -181 2218.8 -172.2Q2224.5 -163.5 2220 -144.5Q2211 -104.5 2180.2 -68.5Q2149.5 -32.5 2097.5 -10.2Q2045.5 12 1972.5 12Q1907 12 1865 -11.2Q1823 -34.5 1805 -77.5Q1787 -120.5 1791.5 -180Q1796 -240.5 1820.5 -293.5Q1845 -346.5 1885.2 -387Q1925.5 -427.5 1977 -450.5Q2028.5 -473.5 2086.5 -473.5Q2131 -473.5 2160.5 -457.2Q2190 -441 2205.5 -413.2Q2221 -385.5 2224 -351.5Q2225 -342.5 2228.8 -336Q2232.5 -329.5 2239 -328.5Q2246.5 -328 2250.2 -324.2Q2254 -320.5 2254 -313.5Q2254 -304.5 2246.5 -296.5Q2239 -288.5 2217.5 -281.5Q2196.5 -275 2162.5 -264Q2128.5 -253 2089 -240.2Q2049.5 -227.5 2010 -214.5Q1970.5 -201.5 1937.8 -191Q1934 -189.8 1930.4 -188.6ZM2954.5 -34Q2983.5 -34 3001.2 -49.5Q3019 -65 3019 -89Q3019 -104 3012.5 -117.5Q3006 -131 2988 -146.8Q2970 -162.5 2935.5 -185Q2897 -210 2874.5 -230.8Q2852 -251.5 2842.2 -273.5Q2832.5 -295.5 2832.5 -323.5Q2832.5 -364 2858 -398Q2883.5 -432 2931.5 -452.8Q2979.5 -473.5 3048 -473.5Q3101.5 -473.5 3137 -459.5Q3172.5 -445.5 3190.8 -422.2Q3209 -399 3209 -370Q3209.5 -344.5 3198.5 -330.8Q3187.5 -317 3168.5 -317Q3150.5 -317 3137 -328.5Q3123.5 -340 3110.5 -369.5Q3095.5 -399.5 3076.5 -414.8Q3057.5 -430 3031 -430Q3000 -430 2981.5 -413.5Q2963 -397 2963 -370.5Q2963 -355.5 2969.8 -341.2Q2976.5 -327 2994.5 -309.5Q3012.5 -292 3046.5 -268Q3088.5 -239.5 3111.2 -217.5Q3134 -195.5 3142.5 -174.5Q3151 -153.5 3151 -127Q3151 -86.5 3125 -55.2Q3099 -24 3051.8 -6Q3004.5 12 2940.5 12Q2882 12 2843.2 -3.8Q2804.5 -19.5 2785.5 -44.8Q2766.5 -70 2766.5 -99Q2767 -122.5 2777.8 -136.2Q2788.5 -150 2807 -150Q2828 -150 2842.5 -136.8Q2857 -123.5 2870 -95.5Q2888 -61.5 2908.5 -47.8Q2929 -34 2954.5 -34ZM2324.5 -353.5Q2317.5 -357 2317.2 -366.5Q2317 -376 2324.5 -390Q2338 -415 2360.2 -433.8Q2382.5 -452.5 2411 -462.8Q2439.5 -473 2471.5 -473Q2501 -473 2516.8 -459.2Q2532.5 -445.5 2532.5 -419Q2532.5 -399 2524.2 -373Q2518.8 -355.7 2512.1 -337.6Q2535.4 -380.1 2562.2 -409.2Q2591.5 -441 2622.8 -457Q2654 -473 2683 -473Q2724.5 -473 2746 -448.8Q2767.5 -424.5 2766 -384.5Q2765 -352.5 2752.8 -329.2Q2740.5 -306 2721.2 -294Q2702 -282 2680 -282Q2655 -282 2644 -293Q2633 -304 2633 -318Q2633 -330 2636.8 -341Q2640.5 -352 2640.5 -363.5Q2640.5 -375 2634.8 -381.8Q2629 -388.5 2618 -388.5Q2599.5 -388.5 2576.8 -367.2Q2554 -346 2530 -302.2Q2506 -258.5 2484 -190.5Q2472 -155.5 2466.8 -134.5Q2461.5 -113.5 2461.5 -96Q2461.5 -82 2467.5 -74.8Q2473.5 -67.5 2479.5 -60.8Q2485.5 -54 2485.5 -40Q2485.5 -25.5 2471.5 -13.5Q2457.5 -1.5 2430.2 5.2Q2403 12 2362 12Q2333.5 12 2320 0Q2306.5 -12 2306.8 -35.8Q2307 -59.5 2319 -93.5L2394.5 -315Q2407.5 -352.5 2403.8 -367.5Q2400 -382.5 2387.5 -382.5Q2380.5 -382.5 2372.2 -378.2Q2364 -374 2352 -362.5Q2342.5 -354.5 2336.2 -352.5Q2330 -350.5 2324.5 -353.5ZM1933.1 -232.3Q1959.3 -241.3 1988.8 -251.5Q2022 -263 2054 -274Q2078.9 -282.6 2098.6 -289.3Q2100.7 -298.7 2102.2 -309.8Q2105 -329.5 2105.5 -355Q2105.5 -386 2093.2 -405.2Q2081 -424.5 2060 -424.5Q2039.5 -424.5 2018.5 -409Q1997.5 -393.5 1979 -365.5Q1960.5 -337.5 1947.8 -299.2Q1937.3 -268 1933.1 -232.3ZM1423.1 -232.3Q1449.3 -241.3 1478.8 -251.5Q1512 -263 1544 -274Q1568.9 -282.6 1588.6 -289.3Q1590.7 -298.7 1592.2 -309.8Q1595 -329.5 1595.5 -355Q1595.5 -386 1583.2 -405.2Q1571 -424.5 1550 -424.5Q1529.5 -424.5 1508.5 -409Q1487.5 -393.5 1469 -365.5Q1450.5 -337.5 1437.8 -299.2Q1427.3 -268 1423.1 -232.3Z"/><path class="s" d="M3532.6 -157 3472.3 -104.9 3490.6 -27.1C3492.7 -18.5 3489.4 -9.4 3482.2 -4.2C3475 1 3465.4 1.4 3457.8 -3.2L3390.1 -44.9L3322.4 -3.2C3314.8 1.4 3305.2 1 3298.1 -4.2C3290.9 -9.5 3287.6 -18.5 3289.6 -27.1L3308.1 -104.9L3247.8 -157C3241.1 -162.8 3238.5 -172 3241.2 -180.4C3243.9 -188.9 3251.4 -194.8 3260.3 -195.6L3339.3 -202L3369.8 -275.8C3373.2 -284 3381.2 -289.4 3390.1 -289.4C3399 -289.4 3407 -284 3410.4 -275.8L3440.9 -202L3519.9 -195.6C3528.8 -194.9 3536.3 -188.9 3539.1 -180.4C3541.8 -172 3539.2 -162.7 3532.5 -156.9Z"/></svg></a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a><button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></nav>
+<main class="wrap">
+<div class="one"><div class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></div><h1 tabindex="-1">Confirm your place</h1><p>Tap the button and we’ll email you when Cheers is out on iPhone.</p><p class="err" role="alert"></p><button class="act" type="button">Confirm my place</button><noscript><p>To carry on, turn on JavaScript in your browser.</p></noscript></div>
+<script>(function () {
+  function ask(body) {
+    var stop = window.AbortController ? new AbortController() : null;
+    var late = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    return fetch("https://fpmteqqpykdkufzyjivi.supabase.co/functions/v1/waiting-list", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "omit", referrerPolicy: "no-referrer", signal: stop ? stop.signal : undefined })
+      .then(function (answer) { return answer.json(); })
+      .then(function (answer) { return answer.result; }, function () { return "offline"; })
+      .then(function (result) { clearTimeout(late); return result; });
+  }
+  var card = document.querySelector(".one"), disc = card.querySelector(".disc"), title = card.querySelector("h1"), text = card.querySelector("p"), err = card.querySelector(".err"), button = card.querySelector(".act");
+  var token = location.hash.slice(1), busy = false;
+  function show(icon, heading, words) {
+    disc.innerHTML = icon;
+    title.textContent = heading;
+    text.textContent = words;
+    button.remove();
+    title.focus();
+  }
+  function link(label, href, style) {
+    var a = document.createElement("a");
+    a.className = style;
+    a.href = href;
+    a.textContent = label;
+    card.appendChild(a);
+  }
+  function expired() {
+    show("<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "This link has run out", "Join the waiting list again and we’ll send you a new one.");
+    link("Join the waiting list", "../", "act");
+  }
+  if (!/^[0-9a-f-]{36}$/i.test(token)) {
+    expired();
+    return;
+  }
+  button.addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
+    err.textContent = "";
+    button.setAttribute("aria-disabled", "true");
+    button.textContent = "Confirming…";
+    ask({ action: "confirm", token: token }).then(function (result) {
+      if (result === "confirmed") {
+        disc.classList.add("ok");
+        show("<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>", "You’re on the list.", "We’ll email you when Cheers is out on iPhone. Cheers!");
+        return link("Leave the waiting list", "../leave/#" + token, "plain");
+      }
+      if (result === "expired") return expired();
+      busy = false;
+      button.setAttribute("aria-disabled", "false");
+      button.textContent = "Confirm my place";
+      err.textContent = result === "offline" ? "We couldn’t reach Cheers. Check your connection and try again." : "Something went wrong. Try again in a few minutes.";
+    });
+  });
+})();</script>
+</main>
+<script>(function(){
+  var root = document.documentElement, button = document.querySelector(".theme");
+  var device = window.matchMedia("(prefers-color-scheme: dark)");
+  function chosen() { return root.getAttribute("data-theme"); }
+  function show() {
+    var dark = chosen() ? chosen() === "dark" : device.matches;
+    root.classList.toggle("is-dark", dark);
+    button.setAttribute("aria-checked", String(dark));
+    document.querySelectorAll("source[data-dark]").forEach(function (s) {
+      s.media = chosen() ? (dark ? "all" : "not all") : "(prefers-color-scheme: dark)";
+    });
+  }
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  button.addEventListener("click", function () {
+    var next = root.classList.contains("is-dark") ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { sessionStorage.setItem("theme", next); } catch (e) {}
+      show();
+    }
+    if (document.startViewTransition && !still.matches) document.startViewTransition(apply);
+    else apply();
+  });
+  if (device.addEventListener) device.addEventListener("change", show);
+  show();
+})();</script>
+<footer><a class="wm" href="../../" aria-label="Cheers"><svg viewBox="0 -978 3540 1233" aria-hidden="true"><path d="M889.8 -309.3Q917.9 -357.6 950.5 -389.5Q996.5 -434.5 1043.2 -453.8Q1090 -473 1128 -473Q1172 -473 1191.8 -454.2Q1211.5 -435.5 1211 -401.2Q1210.5 -367 1194 -320.5L1133 -146Q1119.5 -108.5 1123.2 -93.5Q1127 -78.5 1139 -78.5Q1146.5 -78.5 1154.8 -83Q1163 -87.5 1174.5 -98.5Q1184 -106.5 1190.2 -108.5Q1196.5 -110.5 1202 -107.5Q1209 -104 1209.2 -94.5Q1209.5 -85 1202 -70.5Q1182 -33.5 1143.2 -10.8Q1104.5 12 1054.5 12Q1017.5 12 999 -3.8Q980.5 -19.5 979.8 -49Q979 -78.5 993 -119L1055 -297Q1070.5 -341.5 1066.2 -360.2Q1062 -379 1037 -379Q1019 -379 996.5 -367Q974 -355 950.5 -331.8Q927 -308.5 905.5 -273.8Q884 -239 867.5 -193.5Q859 -170 853 -150.8Q847 -131.5 844.2 -117.2Q841.5 -103 841.5 -93Q841.5 -79 845.5 -68.2Q849.5 -57.5 849.5 -43Q849.5 -18 819.8 -3Q790 12 738 12Q713.5 12 702 0.8Q690.5 -10.5 690.2 -31.5Q690 -52.5 698.5 -82L834.5 -561Q845.5 -599 842.2 -613.8Q839 -628.5 826.5 -628.5Q819.5 -628.5 811.2 -624.2Q803 -620 791 -608.5Q781.5 -600.5 775.5 -598.8Q769.5 -597 763.5 -599.5Q756.5 -603 756.5 -612.5Q756.5 -622 764 -636Q777.5 -661 799.2 -679.8Q821 -698.5 849 -708.8Q877 -719 909.5 -719Q963.5 -719 976.2 -684.5Q989 -650 970.5 -588ZM601 -215Q610 -211.5 612.2 -199.8Q614.5 -188 602.5 -167Q575.5 -110 532 -70Q488.5 -30 432 -8.8Q375.5 12.5 309.5 12.5Q224 12.5 162.5 -27Q101 -66.5 74.2 -142.8Q47.5 -219 66 -329.5Q80 -410.5 116.5 -480.2Q153 -550 207 -602.2Q261 -654.5 327.2 -684Q393.5 -713.5 466.5 -713.5Q498 -713.5 519.8 -707Q541.5 -700.5 556.2 -692Q571 -683.5 581 -677.2Q591 -671 598 -671Q605.5 -671 613.2 -677.2Q621 -683.5 628.8 -691.5Q636.5 -699.5 644.8 -706Q653 -712.5 661.5 -712.5Q673 -712.5 680.2 -705.5Q687.5 -698.5 688 -686L690 -508Q690 -495 682 -488.5Q674 -482 662.5 -482Q640.5 -482 632 -506L621 -542.5Q603 -605.5 570 -632.5Q537 -659.5 485.5 -659.5Q440 -659.5 399.2 -636.2Q358.5 -613 325.2 -570.5Q292 -528 268.2 -470.8Q244.5 -413.5 232.5 -346Q215 -245.5 228.2 -183.5Q241.5 -121.5 277.5 -92.8Q313.5 -64 363.5 -64Q400 -64 434 -77.5Q468 -91 498.8 -119.8Q529.5 -148.5 556 -194Q569.5 -208.5 580 -214Q590.5 -219.5 601 -215ZM1420.4 -188.6Q1420.7 -135.8 1442 -106.2Q1468.5 -69.5 1520 -69.5Q1549.5 -69.5 1575.8 -80Q1602 -90.5 1624 -110.8Q1646 -131 1660 -159Q1670 -172 1677.2 -176.8Q1684.5 -181.5 1693 -181Q1703 -181 1708.8 -172.2Q1714.5 -163.5 1710 -144.5Q1701 -104.5 1670.2 -68.5Q1639.5 -32.5 1587.5 -10.2Q1535.5 12 1462.5 12Q1397 12 1355 -11.2Q1313 -34.5 1295 -77.5Q1277 -120.5 1281.5 -180Q1286 -240.5 1310.5 -293.5Q1335 -346.5 1375.2 -387Q1415.5 -427.5 1467 -450.5Q1518.5 -473.5 1576.5 -473.5Q1621 -473.5 1650.5 -457.2Q1680 -441 1695.5 -413.2Q1711 -385.5 1714 -351.5Q1715 -342.5 1718.8 -336Q1722.5 -329.5 1729 -328.5Q1736.5 -328 1740.2 -324.2Q1744 -320.5 1744 -313.5Q1744 -304.5 1736.5 -296.5Q1729 -288.5 1707.5 -281.5Q1686.5 -275 1652.5 -264Q1618.5 -253 1579 -240.2Q1539.5 -227.5 1500 -214.5Q1460.5 -201.5 1427.8 -191Q1424 -189.8 1420.4 -188.6ZM1930.4 -188.6Q1930.7 -135.8 1952 -106.2Q1978.5 -69.5 2030 -69.5Q2059.5 -69.5 2085.8 -80Q2112 -90.5 2134 -110.8Q2156 -131 2170 -159Q2180 -172 2187.2 -176.8Q2194.5 -181.5 2203 -181Q2213 -181 2218.8 -172.2Q2224.5 -163.5 2220 -144.5Q2211 -104.5 2180.2 -68.5Q2149.5 -32.5 2097.5 -10.2Q2045.5 12 1972.5 12Q1907 12 1865 -11.2Q1823 -34.5 1805 -77.5Q1787 -120.5 1791.5 -180Q1796 -240.5 1820.5 -293.5Q1845 -346.5 1885.2 -387Q1925.5 -427.5 1977 -450.5Q2028.5 -473.5 2086.5 -473.5Q2131 -473.5 2160.5 -457.2Q2190 -441 2205.5 -413.2Q2221 -385.5 2224 -351.5Q2225 -342.5 2228.8 -336Q2232.5 -329.5 2239 -328.5Q2246.5 -328 2250.2 -324.2Q2254 -320.5 2254 -313.5Q2254 -304.5 2246.5 -296.5Q2239 -288.5 2217.5 -281.5Q2196.5 -275 2162.5 -264Q2128.5 -253 2089 -240.2Q2049.5 -227.5 2010 -214.5Q1970.5 -201.5 1937.8 -191Q1934 -189.8 1930.4 -188.6ZM2954.5 -34Q2983.5 -34 3001.2 -49.5Q3019 -65 3019 -89Q3019 -104 3012.5 -117.5Q3006 -131 2988 -146.8Q2970 -162.5 2935.5 -185Q2897 -210 2874.5 -230.8Q2852 -251.5 2842.2 -273.5Q2832.5 -295.5 2832.5 -323.5Q2832.5 -364 2858 -398Q2883.5 -432 2931.5 -452.8Q2979.5 -473.5 3048 -473.5Q3101.5 -473.5 3137 -459.5Q3172.5 -445.5 3190.8 -422.2Q3209 -399 3209 -370Q3209.5 -344.5 3198.5 -330.8Q3187.5 -317 3168.5 -317Q3150.5 -317 3137 -328.5Q3123.5 -340 3110.5 -369.5Q3095.5 -399.5 3076.5 -414.8Q3057.5 -430 3031 -430Q3000 -430 2981.5 -413.5Q2963 -397 2963 -370.5Q2963 -355.5 2969.8 -341.2Q2976.5 -327 2994.5 -309.5Q3012.5 -292 3046.5 -268Q3088.5 -239.5 3111.2 -217.5Q3134 -195.5 3142.5 -174.5Q3151 -153.5 3151 -127Q3151 -86.5 3125 -55.2Q3099 -24 3051.8 -6Q3004.5 12 2940.5 12Q2882 12 2843.2 -3.8Q2804.5 -19.5 2785.5 -44.8Q2766.5 -70 2766.5 -99Q2767 -122.5 2777.8 -136.2Q2788.5 -150 2807 -150Q2828 -150 2842.5 -136.8Q2857 -123.5 2870 -95.5Q2888 -61.5 2908.5 -47.8Q2929 -34 2954.5 -34ZM2324.5 -353.5Q2317.5 -357 2317.2 -366.5Q2317 -376 2324.5 -390Q2338 -415 2360.2 -433.8Q2382.5 -452.5 2411 -462.8Q2439.5 -473 2471.5 -473Q2501 -473 2516.8 -459.2Q2532.5 -445.5 2532.5 -419Q2532.5 -399 2524.2 -373Q2518.8 -355.7 2512.1 -337.6Q2535.4 -380.1 2562.2 -409.2Q2591.5 -441 2622.8 -457Q2654 -473 2683 -473Q2724.5 -473 2746 -448.8Q2767.5 -424.5 2766 -384.5Q2765 -352.5 2752.8 -329.2Q2740.5 -306 2721.2 -294Q2702 -282 2680 -282Q2655 -282 2644 -293Q2633 -304 2633 -318Q2633 -330 2636.8 -341Q2640.5 -352 2640.5 -363.5Q2640.5 -375 2634.8 -381.8Q2629 -388.5 2618 -388.5Q2599.5 -388.5 2576.8 -367.2Q2554 -346 2530 -302.2Q2506 -258.5 2484 -190.5Q2472 -155.5 2466.8 -134.5Q2461.5 -113.5 2461.5 -96Q2461.5 -82 2467.5 -74.8Q2473.5 -67.5 2479.5 -60.8Q2485.5 -54 2485.5 -40Q2485.5 -25.5 2471.5 -13.5Q2457.5 -1.5 2430.2 5.2Q2403 12 2362 12Q2333.5 12 2320 0Q2306.5 -12 2306.8 -35.8Q2307 -59.5 2319 -93.5L2394.5 -315Q2407.5 -352.5 2403.8 -367.5Q2400 -382.5 2387.5 -382.5Q2380.5 -382.5 2372.2 -378.2Q2364 -374 2352 -362.5Q2342.5 -354.5 2336.2 -352.5Q2330 -350.5 2324.5 -353.5ZM1933.1 -232.3Q1959.3 -241.3 1988.8 -251.5Q2022 -263 2054 -274Q2078.9 -282.6 2098.6 -289.3Q2100.7 -298.7 2102.2 -309.8Q2105 -329.5 2105.5 -355Q2105.5 -386 2093.2 -405.2Q2081 -424.5 2060 -424.5Q2039.5 -424.5 2018.5 -409Q1997.5 -393.5 1979 -365.5Q1960.5 -337.5 1947.8 -299.2Q1937.3 -268 1933.1 -232.3ZM1423.1 -232.3Q1449.3 -241.3 1478.8 -251.5Q1512 -263 1544 -274Q1568.9 -282.6 1588.6 -289.3Q1590.7 -298.7 1592.2 -309.8Q1595 -329.5 1595.5 -355Q1595.5 -386 1583.2 -405.2Q1571 -424.5 1550 -424.5Q1529.5 -424.5 1508.5 -409Q1487.5 -393.5 1469 -365.5Q1450.5 -337.5 1437.8 -299.2Q1427.3 -268 1423.1 -232.3Z"/><path class="s" d="M3532.6 -157 3472.3 -104.9 3490.6 -27.1C3492.7 -18.5 3489.4 -9.4 3482.2 -4.2C3475 1 3465.4 1.4 3457.8 -3.2L3390.1 -44.9L3322.4 -3.2C3314.8 1.4 3305.2 1 3298.1 -4.2C3290.9 -9.5 3287.6 -18.5 3289.6 -27.1L3308.1 -104.9L3247.8 -157C3241.1 -162.8 3238.5 -172 3241.2 -180.4C3243.9 -188.9 3251.4 -194.8 3260.3 -195.6L3339.3 -202L3369.8 -275.8C3373.2 -284 3381.2 -289.4 3390.1 -289.4C3399 -289.4 3407 -284 3410.4 -275.8L3440.9 -202L3519.9 -195.6C3528.8 -194.9 3536.3 -188.9 3539.1 -180.4C3541.8 -172 3539.2 -162.7 3532.5 -156.9Z"/></svg></a><div><a href="../../privacy/">Privacy policy</a><a href="../../terms/">Terms</a><a href="mailto:hello@cheers-drinks.co.uk">Contact</a></div><span>For people aged 18 and over</span></footer>
+</body>
+</html>
