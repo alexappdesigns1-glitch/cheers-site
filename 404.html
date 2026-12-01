@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(/(^#|&)(access_token|refresh_token|provider_token|token_hash|error|error_code|message)=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 <meta name="color-scheme" content="light dark">
 <title>Cheers</title>
 <meta name="description" content="Rate your drinks. Share them with friends. Take a photo of your drink, give it a rating, and see what your friends are having.">
@@ -216,6 +217,22 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
   .doc { padding: 28px 20px; border-radius: 24px; }
 }
 
+.disc { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--tile); display: grid; place-items: center; }
+.disc svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Bottle green only for something that's been confirmed, as in the app. */
+.disc.ok { background: #3C513C; }
+.disc.ok svg { stroke: #FFFFFF; stroke-width: 2.4; }
+.one { max-width: 440px; margin: 56px auto 0; background: var(--card); border-radius: 28px; box-shadow: var(--lift); padding: 40px 24px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.one .disc { width: 72px; height: 72px; margin-bottom: 8px; }
+.one .disc svg { width: 32px; height: 32px; }
+.one h1 { font-size: 30px; }
+.one > p { color: var(--muted); }
+.one .err { color: var(--error); font-size: 14px; font-weight: 600; }
+.act { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 52px; line-height: 52px; margin-top: 16px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; }
+.one h1:focus { outline: none; }
+.act:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 999px; }
+.act[aria-disabled="true"] { opacity: .6; cursor: default; }
+
 /* The waiting list. */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* A box only bots fill in. */
@@ -228,8 +245,8 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 .join .box { all: unset; box-sizing: border-box; flex: 1; min-width: 0; height: 52px; padding: 0 20px; font-size: 16px; color: var(--text); cursor: text; }
 .join .box::placeholder { color: var(--muted); opacity: 1; }
 .join button { all: unset; box-sizing: border-box; height: 52px; padding: 0 24px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; white-space: nowrap; cursor: pointer; }
-.join button:focus-visible, .act:focus-visible, .plain:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 999px; }
-.join button[aria-disabled="true"], .act[aria-disabled="true"] { opacity: .6; cursor: default; }
+.join button:focus-visible, .plain:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 999px; }
+.join button[aria-disabled="true"] { opacity: .6; cursor: default; }
 .join .err { color: var(--error); font-size: 14px; font-weight: 600; padding: 8px 20px 0; }
 /* The app's shake for a mistake (useShake.ts): the same swings, 50ms each. */
 @keyframes shake { 0%, 100% { transform: none; } 16.667% { transform: translateX(-9px); } 33.333% { transform: translateX(8px); } 50% { transform: translateX(-6px); } 66.667% { transform: translateX(4px); } 83.333% { transform: translateX(-2px); } }
@@ -237,12 +254,7 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 .fine { font-size: 13px; line-height: 20px; color: var(--muted); padding: 12px 20px 0; text-wrap: pretty; }
 .hero .fine, .close .fine { text-align: center; }
 .sent { background: var(--card); border-radius: 24px; box-shadow: var(--ring), var(--lift); padding: 24px; display: flex; gap: 16px; text-align: left; }
-.sent:focus, .one h1:focus { outline: none; }
-.disc { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--tile); display: grid; place-items: center; }
-.disc svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* Bottle green only for a place that's been confirmed, as in the app. */
-.disc.ok { background: #3C513C; }
-.disc.ok svg { stroke: #FFFFFF; stroke-width: 2.4; }
+.sent:focus { outline: none; }
 .sent strong { display: block; font-size: 18px; line-height: 24px; letter-spacing: -.01em; }
 .sent p { font-size: 15px; line-height: 22px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
 .sent p b { color: var(--text); font-weight: 600; }
@@ -252,13 +264,6 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 .duo h1 { font-size: clamp(40px, 5vw, 60px); }
 .duo .window { margin: 0; padding: 40px 24px; }
 .duo .ph { width: 264px; }
-.one { max-width: 440px; margin: 56px auto 0; background: var(--card); border-radius: 28px; box-shadow: var(--lift); padding: 40px 24px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.one .disc { width: 72px; height: 72px; margin-bottom: 8px; }
-.one .disc svg { width: 32px; height: 32px; }
-.one h1 { font-size: 30px; }
-.one > p { color: var(--muted); }
-.one .err { color: var(--error); font-size: 14px; font-weight: 600; }
-.act { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 52px; line-height: 52px; margin-top: 16px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; }
 @media (max-width: 720px) {
   .join .row { flex-direction: column; gap: 8px; padding: 0; background: none; box-shadow: none !important; border-radius: 0; }
   .join .box { width: 100%; flex: none; border-radius: 999px; background: var(--card); box-shadow: var(--ring); }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(/(^#|&)(access_token|refresh_token|provider_token|token_hash|error|error_code|message)=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 <meta name="color-scheme" content="light dark">
 <title>Cheers privacy policy</title>
 <meta name="description" content="Rate your drinks. Share them with friends. Take a photo of your drink, give it a rating, and see what your friends are having.">
@@ -216,6 +217,22 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
   .doc { padding: 28px 20px; border-radius: 24px; }
 }
 
+.disc { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--tile); display: grid; place-items: center; }
+.disc svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Bottle green only for something that's been confirmed, as in the app. */
+.disc.ok { background: #3C513C; }
+.disc.ok svg { stroke: #FFFFFF; stroke-width: 2.4; }
+.one { max-width: 440px; margin: 56px auto 0; background: var(--card); border-radius: 28px; box-shadow: var(--lift); padding: 40px 24px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.one .disc { width: 72px; height: 72px; margin-bottom: 8px; }
+.one .disc svg { width: 32px; height: 32px; }
+.one h1 { font-size: 30px; }
+.one > p { color: var(--muted); }
+.one .err { color: var(--error); font-size: 14px; font-weight: 600; }
+.act { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 52px; line-height: 52px; margin-top: 16px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; }
+.one h1:focus { outline: none; }
+.act:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 999px; }
+.act[aria-disabled="true"] { opacity: .6; cursor: default; }
+
 /* The waiting list. */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* A box only bots fill in. */
@@ -228,8 +245,8 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 .join .box { all: unset; box-sizing: border-box; flex: 1; min-width: 0; height: 52px; padding: 0 20px; font-size: 16px; color: var(--text); cursor: text; }
 .join .box::placeholder { color: var(--muted); opacity: 1; }
 .join button { all: unset; box-sizing: border-box; height: 52px; padding: 0 24px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; white-space: nowrap; cursor: pointer; }
-.join button:focus-visible, .act:focus-visible, .plain:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 999px; }
-.join button[aria-disabled="true"], .act[aria-disabled="true"] { opacity: .6; cursor: default; }
+.join button:focus-visible, .plain:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 999px; }
+.join button[aria-disabled="true"] { opacity: .6; cursor: default; }
 .join .err { color: var(--error); font-size: 14px; font-weight: 600; padding: 8px 20px 0; }
 /* The app's shake for a mistake (useShake.ts): the same swings, 50ms each. */
 @keyframes shake { 0%, 100% { transform: none; } 16.667% { transform: translateX(-9px); } 33.333% { transform: translateX(8px); } 50% { transform: translateX(-6px); } 66.667% { transform: translateX(4px); } 83.333% { transform: translateX(-2px); } }
@@ -237,12 +254,7 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 .fine { font-size: 13px; line-height: 20px; color: var(--muted); padding: 12px 20px 0; text-wrap: pretty; }
 .hero .fine, .close .fine { text-align: center; }
 .sent { background: var(--card); border-radius: 24px; box-shadow: var(--ring), var(--lift); padding: 24px; display: flex; gap: 16px; text-align: left; }
-.sent:focus, .one h1:focus { outline: none; }
-.disc { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--tile); display: grid; place-items: center; }
-.disc svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* Bottle green only for a place that's been confirmed, as in the app. */
-.disc.ok { background: #3C513C; }
-.disc.ok svg { stroke: #FFFFFF; stroke-width: 2.4; }
+.sent:focus { outline: none; }
 .sent strong { display: block; font-size: 18px; line-height: 24px; letter-spacing: -.01em; }
 .sent p { font-size: 15px; line-height: 22px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
 .sent p b { color: var(--text); font-weight: 600; }
@@ -252,13 +264,6 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 .duo h1 { font-size: clamp(40px, 5vw, 60px); }
 .duo .window { margin: 0; padding: 40px 24px; }
 .duo .ph { width: 264px; }
-.one { max-width: 440px; margin: 56px auto 0; background: var(--card); border-radius: 28px; box-shadow: var(--lift); padding: 40px 24px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.one .disc { width: 72px; height: 72px; margin-bottom: 8px; }
-.one .disc svg { width: 32px; height: 32px; }
-.one h1 { font-size: 30px; }
-.one > p { color: var(--muted); }
-.one .err { color: var(--error); font-size: 14px; font-weight: 600; }
-.act { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 52px; line-height: 52px; margin-top: 16px; border-radius: 999px; background: var(--text); color: var(--on); font-size: 16px; font-weight: 600; text-align: center; }
 @media (max-width: 720px) {
   .join .row { flex-direction: column; gap: 8px; padding: 0; background: none; box-shadow: none !important; border-radius: 0; }
   .join .box { width: 100%; flex: none; border-radius: 999px; background: var(--card); box-shadow: var(--ring); }
@@ -294,7 +299,9 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 <p><strong>What you rate</strong></p>
 <p>For each drink: its name, type, strength (ABV), your rating, the date, and anything else you choose to add. That can include a photo, a price, notes, and the name of the place you had it.</p>
 <p><strong>What you do with other people</strong></p>
-<ul><li>Who your friends are, and friend requests you've sent or received</li><li>Cheers and comments you leave on friends' drinks, and likes on comments</li><li>People you've blocked</li><li>Which friends you've asked to be told about when they rate a drink, your notification settings, and your phone's address for notifications if you turn them on</li><li>Reports you send us about a person, a post or a comment</li></ul>
+<ul><li>Who your friends are, and friend requests you've sent or received</li><li>Cheers and comments you leave on friends' drinks, and likes on comments</li><li>People you've blocked</li><li>Which friends you've asked to be told about when they rate a drink, your notification settings, and your phone's address for notifications if you turn them on</li><li>Reports you send us about a person, a post or a comment</li><li>Which notifications you've read</li></ul>
+<p><strong>Short-term records to prevent misuse</strong></p>
+<ul><li>How many times a day your account does certain things, such as rating a drink, commenting, adding a friend, changing your details, or searching for people or places. These are only numbers: they don't include what you searched for or wrote.</li><li>Which people's friend requests, cheers and comment likes have recently sent notifications, and who they were for, so the same one isn't sent again and again</li></ul>
 <p><strong>If you join the waiting list on our website</strong></p>
 <p>Your email address, when you asked to join, when we emailed you, when you confirmed, and the wording you agreed to. You don't need an account. To stop people misusing the form, we also keep a scrambled form of your internet address for about a day. It isn't linked to your email address.</p>
 <p><strong>Your location, if you allow it</strong></p>
@@ -304,7 +311,7 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 <p><strong>What we don't collect</strong></p>
 <p>Cheers has no advertising and no advertising trackers. We don't work out or store how much alcohol you drink, and we don't sell your information to anyone.</p>
 <h2 id="what-we-use-it-for">What we use it for</h2>
-<div class="wide"><table><thead><tr><th>What we do</th><th>Our legal reason</th></tr></thead><tbody><tr><td>Create your account, sign you in, and keep your ratings</td><td>To provide the service you signed up for (contract)</td></tr><tr><td>Show your drinks, cheers and comments to your friends</td><td>To provide the service you signed up for (contract)</td></tr><tr><td>Suggest nearby places when you add one to a drink</td><td>Your permission (consent), which you can withdraw in your phone's settings</td></tr><tr><td>Check you're 18 or over</td><td>Our legal obligations, and our legitimate interest in keeping an alcohol-related app for adults only</td></tr><tr><td>Look into reports, and keep Cheers safe and working</td><td>Our legitimate interest in running a safe service</td></tr><tr><td>Email you about your place on the waiting list, and tell you when Cheers is out</td><td>Your permission (consent), which you can withdraw at any time</td></tr><tr><td>Stop the waiting list form being misused</td><td>Our legitimate interest in keeping the form working and our emails getting through</td></tr><tr><td>Send you emails about your account, such as a code to confirm your address</td><td>To provide the service you signed up for (contract)</td></tr></tbody></table></div>
+<div class="wide"><table><thead><tr><th>What we do</th><th>Our legal reason</th></tr></thead><tbody><tr><td>Create your account, sign you in, and keep your ratings</td><td>To provide the service you signed up for (contract)</td></tr><tr><td>Show your drinks, cheers and comments to your friends</td><td>To provide the service you signed up for (contract)</td></tr><tr><td>Suggest nearby places when you add one to a drink</td><td>Your permission (consent), which you can withdraw in your phone's settings</td></tr><tr><td>Check you're 18 or over</td><td>Our legal obligations, and our legitimate interest in keeping an alcohol-related app for adults only</td></tr><tr><td>Look into reports, prevent misuse, and keep Cheers safe and working</td><td>Our legitimate interest in running a safe service</td></tr><tr><td>Email you about your place on the waiting list, and tell you when Cheers is out</td><td>Your permission (consent), which you can withdraw at any time</td></tr><tr><td>Stop the waiting list form being misused</td><td>Our legitimate interest in keeping the form working and our emails getting through</td></tr><tr><td>Send you emails about your account, such as a code to confirm your address</td><td>To provide the service you signed up for (contract)</td></tr></tbody></table></div>
 <h2 id="who-can-see-what">Who can see what</h2>
 <ul><li><strong>Your friends</strong> can see your name, username, profile photo, the drinks you rate, and your cheers and comments.</li><li><strong>Other people on Cheers</strong> can find you only by typing your exact username, and can see your name, username, profile photo, and how many friends and drinks you have. They can't see your drinks.</li><li><strong>Nobody else on Cheers</strong> can see your email address or birthday.</li><li><strong>Someone you've blocked</strong> can't see your profile, drinks or comments, and you can't see theirs.</li></ul>
 <h2 id="companies-that-handle-information-for-us">Companies that handle information for us</h2>
@@ -316,7 +323,7 @@ footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2
 <p>The waiting list is separate from your account:</p>
 <ul><li><strong>If you don't confirm your place</strong>, we delete your email address 7 days after our latest email to you. If we couldn't email you, we delete it 30 days after you asked to join.</li><li><strong>If you leave the list</strong>, we delete your email address from it straight away. There's a link in our emails, or you can email <a href="mailto:hello@cheers-drinks.co.uk">hello@cheers-drinks.co.uk</a>.</li><li><strong>After Cheers is out</strong>, we delete the whole list, including the copy Resend holds, within 30 days of sending the launch email. We won't use it for anything else.</li></ul>
 <p>For accounts:</p>
-<ul><li><strong>Deleting a drink</strong> removes it and its photo.</li><li><strong>Deleting your account</strong> removes your profile, your drinks and their photos, your friendships, and your cheers and comments, straight away. You can do this in the app: Settings, then Account Details, then Delete Account. Copies in our provider's backups are overwritten within 30 days.</li><li><strong>Reports</strong> you've sent are deleted with your account. Reports about you are kept until they've been dealt with.</li></ul>
+<ul><li><strong>Short-term records to prevent misuse</strong> are deleted within 4 days.</li><li><strong>The record of which notifications you've read</strong> is deleted after about 5 weeks.</li><li><strong>Deleting a drink</strong> removes it and its photo.</li><li><strong>Deleting your account</strong> removes your profile, your drinks and their photos, your friendships, your cheers and comments, and the records above, straight away. You can do this in the app: Settings, then Account Details, then Delete Account. Copies in our provider's backups are overwritten within 30 days.</li><li><strong>Reports</strong> you've sent are deleted with your account. Reports about you are kept until they've been dealt with.</li></ul>
 <h2 id="your-rights">Your rights</h2>
 <p>Under UK data protection law you can ask us to:</p>
 <ul><li>give you a copy of the information we hold about you</li><li>correct anything that's wrong</li><li>delete your information</li><li>stop or limit how we use it</li><li>give you your information in a form you can take elsewhere</li></ul>
