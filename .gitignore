@@ -1,0 +1,7 @@
+.env
+.env.*
+*.key
+*.pem
+*.p8
+*.p12
+.DS_Store
